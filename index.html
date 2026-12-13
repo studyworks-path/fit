@@ -573,14 +573,23 @@ const PROGRAMS=[
    ['Upper A: Push and pull',90,'',[['Dumbbell bench press',4,8],['Single-arm dumbbell row',4,10],['Dumbbell shoulder press',3,10],['Push-up',3,15,60],['Hammer curl',3,12,60],['Plank',3,45,45]]],
    ['Lower B: Kneel, step and carry',75,'',[['Dumbbell kneel-to-stand',3,8],['Bulgarian split squat',3,10],['Step-up',3,10],['Weighted stair climb',4,60],['Goblet carry',3,40],['Dumbbell swing',3,20,60]]],
    ['Upper B: Press and endurance',75,'',[['Incline dumbbell press',4,10],['Renegade row',3,8],['Half-kneeling dumbbell press',3,10],['Push-up',4,20,60],['Lateral raise',3,15,60],['Side plank',3,30,45]]]]}];
+PROGRAMS.push({id:'p-core',name:'Core add-on',meta:'Add-on · 10–15 min · bodyweight and one dumbbell',
+  why:['Anti-extension and carries (Day A) for keeping the trunk braced through floor lifts and stretcher carries.','Anti-rotation and rotation (Day B) for lifting and moving patients off-centre, in tight spaces.','Long holds with short rest (Day C) for trunk endurance through kneeling work and long CPR stints.'],
+  prog:'Do one after any session, rotating A → B → C. When the top reps or time feel easy on every set, add 5 seconds or 2 reps, or move up a dumbbell size.',
+  days:[['Core A: Brace and carry',30,'',[['Dead bug',3,10],['RKC plank',3,20],['Suitcase carry',3,30,45],['Ab wheel rollout',2,8,45]]],
+   ['Core B: Resist the twist',30,'',[['Bird dog row',3,8],['Dumbbell woodchop',3,10],['Side plank',3,30],['Russian twist',3,16]]],
+   ['Core C: Trunk endurance',20,'Keep rests short. Long holds build the endurance that kneeling work and CPR ask for.',[['Bear plank hold',3,30],['Weighted dead bug',3,10],['Copenhagen plank',2,20],['Superman hold',3,30],['Overhead march',2,20,30]]]]});
 const progById=id=>PROGRAMS.find(p=>p.id===id);
+function addFinisher(k){const p=progById('p-core'),d=p&&p.days[k];if(!d||!S.active)return;const [name,rest,,list]=d;
+ list.forEach(([n,sets,reps,rs])=>S.active.items.push({exId:slug(n),rest:rs??rest,sets:Array.from({length:sets},()=>newSet(null,reps))}));
+ closeSheet();save();render();toast(`Added ${name}`);setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),50)}
 const progRoutines=p=>p.days.map(([name,rest,note,list])=>({id:uid(),name,prog:p.id,note,items:list.map(([n,s,r,rs])=>({exId:slug(n),rest:rs??rest,sets:Array.from({length:s},()=>({type:'n',w:null,r}))}))}));
 const progAdded=id=>S.routines.some(r=>r.prog===id);
 function progNext(id){const rs=S.routines.filter(r=>r.prog===id);if(!rs.length)return null;const ids=rs.map(r=>r.id);const last=[...S.workouts].reverse().find(w=>ids.includes(w.routineId));if(!last)return rs[0].id;return rs[(ids.indexOf(last.routineId)+1)%rs.length].id}
 const setsTxt=(n,r,m)=>`${n} × ${m==='t'||m==='wt'?r+' s':m==='wd'?r+' m':r}`;
 function progView(p){if(!p)return null;const added=progAdded(p.id),nx=added?progNext(p.id):null;
- return `<header class="top">${backBtn}<h1>${esc(p.name)}</h1></header><p class="meta">${esc(p.meta)} · free weights only</p>
- <section class="card stats"><h2>Built for the job</h2>${p.why.map(w=>`<p>${esc(w)}</p>`).join('')}<p class="mute" style="margin:0">Pair it with two or three runs a week on the Run tab for aerobic fitness.</p></section>
+ return `<header class="top">${backBtn}<h1>${esc(p.name)}</h1></header><p class="meta">${esc(p.meta)}${p.id==="p-core"?"":" · free weights only"}</p>
+ <section class="card stats"><h2>Built for the job</h2>${p.why.map(w=>`<p>${esc(w)}</p>`).join('')}${p.id==="p-core"?"":`<p class="mute" style="margin:0">Pair it with two or three runs a week on the Run tab for aerobic fitness.</p>`}</section>
  ${p.days.map(([name,rest,note,list],i)=>`<section class="ex" style="${rbc(i)}"><div class="exh"><b class="exname static">${esc(name)}</b>${added&&S.routines.find(r=>r.prog===p.id&&r.name===name&&r.id===nx)?'<span class="tagx up">Up next</span>':''}</div>
  ${note?`<p class="fine" style="margin:0 0 8px">${esc(note)}</p>`:''}<table class="st pt"><tbody>${list.map(([n,sets,reps,rs])=>{const m=metric(slug(n));return `<tr><td><button class="link" data-act="exinfo" data-id="${slug(n)}">${esc(n)}</button></td><td>${setsTxt(sets,reps,m)}</td><td class="mute">${mmss(rs??rest)}</td></tr>`}).join('')}</tbody></table></section>`).join('')}
  <section class="card"><h2>How to progress</h2><p>${esc(p.prog)}</p><p class="mute" style="margin:0">Numbers are reps, metres (carries) or seconds (stairs and side planks). The last column is rest. Edit any day once it’s in your routines.</p></section>
@@ -665,7 +674,7 @@ function tabWorkout(){
  ${(()=>{const own=S.routines.filter(r=>!r.prog||!progById(r.prog));let h=own.length?own.map((r,k)=>routineCard(r,k)).join(''):(S.routines.length?'':'<p class="empty">No routines yet. Add a programme below, make one, or save any finished workout as a routine.</p>');
   PROGRAMS.filter(p=>progAdded(p.id)).forEach(p=>{const nx=progNext(p.id);h+=`<div class="pg-h"><p class="month">${esc(p.name)}</p><button class="btn ghost sm" data-act="open-prog" data-id="${p.id}">View</button></div>`+S.routines.filter(r=>r.prog===p.id).map((r,k)=>routineCard(r,k,r.id===nx)).join('')});return h})()}
  <div class="sec-h"><h2>Free-weight programmes</h2></div>
- <p class="mute" style="margin:-4px 2px 10px">Built for the job: lifting patients from the floor, carrying kit and stretchers, and the stamina CPR takes.</p>
+ <p class="mute" style="margin:-4px 2px 10px">Built for the job: lifting patients from the floor, carrying kit and stretchers, and the stamina CPR takes. The core add-on also sits in the ⋯ menu of any workout.</p>
  ${PROGRAMS.map((p,k)=>`<button class="card hc" style="${rbc(k+2)}" data-act="open-prog" data-id="${p.id}"><span class="hc-t"><h3>${esc(p.name)}</h3>${progAdded(p.id)?'<span class="tagx">In your routines</span>':''}</span><span class="mute">${esc(p.meta)}</span><span class="hc-l">${p.days.map(d=>esc(d[0])).join(' · ')}</span></button>`).join('')}
  <p class="fine">The starter routines and programmes are general strength and load-carrying sessions to build on. Edit them to suit your training.</p>`}
 function routineCard(r,k,up){const last=[...S.workouts].reverse().find(w=>w.routineId===r.id);
@@ -1152,11 +1161,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case'start-routine':{const r=S.routines.find(x=>x.id===id);if(r)startWorkout(r);break}
  case'edit-routine':push({t:'routine',id});break;
  case'open-prog':push({t:'prog',id});break;
+ case'add-core':addFinisher(+b.dataset.k);break;
  case'prog-add':{const p=progById(id);if(p&&!progAdded(id)){S.routines.push(...progRoutines(p));save();render();toast(`Added ${p.days.length} routines from ${p.name}`)}break}
  case'prog-remove':{const p=progById(id);if(p)confirmBox(`Remove the ${p.name} routines? Workouts you’ve done stay in your history.`,'Remove',()=>{S.routines=S.routines.filter(r=>r.prog!==id);save();render()});break}
  case'new-routine':{const r={id:uid(),name:'New routine',items:[]};S.routines.push(r);save();push({t:'routine',id:r.id});break}
  case'finish':finish();break;
- case'wmenu':openSheet(`<h2>Workout</h2><div class="menu"><button data-act="add-ex">Add exercise</button><button data-act="rest-start">Start a ${mmss(S.settings.rest)} rest timer now</button><button class="danger" data-act="cancel-workout">Cancel workout</button></div>`);break;
+ case'wmenu':openSheet(`<h2>Workout</h2><div class="menu"><button data-act="add-ex">Add exercise</button>${progById('p-core').days.map((d,k)=>`<button data-act="add-core" data-k="${k}">Add ${esc(d[0])} (${d[3].length} exercises)</button>`).join('')}<button data-act="rest-start">Start a ${mmss(S.settings.rest)} rest timer now</button><button class="danger" data-act="cancel-workout">Cancel workout</button></div>`);break;
  case'rest-start':closeSheet();startRest(S.settings.rest||120,0);save();renderRest();tick();break;
  case'cancel-workout':closeSheet();confirmBox('Cancel this workout? Nothing from it will be saved.','Cancel workout',()=>{S.active=null;closeStudy();save();render()});break;
  case'add-ex':openPicker({to:'active'});break;
