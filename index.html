@@ -290,6 +290,10 @@ svg.route.sm circle{r:4.5}
 .sp-bar{height:12px;border-radius:6px;background:var(--c);margin-left:auto}
 .share-img{display:block;width:100%;max-width:360px;margin:12px auto;border-radius:16px;box-shadow:0 6px 20px rgb(0 0 0/.15)}
 .leaflet-container{font:12px var(--font-body);background:var(--soft)}
+.pt td:nth-child(2){white-space:nowrap;text-align:right}.pt td:nth-child(3){width:3.2em}
+.pg-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.pg-h .month{margin-bottom:4px}
+.tagx.up{background:var(--eosin);color:var(--on-haem);vertical-align:3px}
+button.link{color:var(--haem);text-align:left;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .lk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) 40px;gap:6px;margin:0 0 8px}
 @media (max-width:420px){.lk{grid-template-columns:minmax(0,1fr) 40px}.lk input[data-sf=url]{grid-column:1;grid-row:2}.lk .x{grid-row:1/3;grid-column:2}}
 </style>
@@ -342,6 +346,15 @@ Barbell row|Barbell|Back|wr
 Hip thrust|Barbell|Legs|wr
 Power clean|Barbell|Full body|wr
 Goblet squat|Dumbbell|Legs|wr
+Dumbbell deadlift|Dumbbell|Legs|wr
+Dumbbell Romanian deadlift|Dumbbell|Legs|wr
+Single-leg Romanian deadlift|Dumbbell|Legs|wr
+Dumbbell kneel-to-stand|Dumbbell|Legs|wr
+Dumbbell floor press|Dumbbell|Chest|wr
+Half-kneeling dumbbell press|Dumbbell|Shoulders|wr
+Renegade row|Dumbbell|Back|wr
+Dumbbell thruster|Dumbbell|Full body|wr
+Dumbbell swing|Dumbbell|Full body|wr
 Dumbbell bench press|Dumbbell|Chest|wr
 Incline dumbbell press|Dumbbell|Chest|wr
 Single-arm dumbbell row|Dumbbell|Back|wr
@@ -384,15 +397,135 @@ Farmer's carry|Carry|Grip|wd
 Suitcase carry|Carry|Core|wd
 Front-rack carry|Carry|Core|wd
 Sandbag bear-hug carry|Carry|Full body|wd
+Goblet carry|Carry|Full body|wd
 Sandbag shoulder carry|Carry|Full body|wd
 Stretcher-style carry|Carry|Full body|wd
 Weighted stair climb|Carry|Legs|wt
 Sled push|Conditioning|Legs|wd
 Sled drag|Conditioning|Legs|wd
 Rowing machine|Conditioning|Full body|t
-Bike|Conditioning|Full body|t`;
+Bike|Conditioning|Full body|t
+Sumo deadlift|Barbell|Legs|wr
+Pause squat|Barbell|Legs|wr
+Box squat|Barbell|Legs|wr
+Zercher squat|Barbell|Legs|wr
+Barbell lunge|Barbell|Legs|wr
+Good morning|Barbell|Back|wr
+Pendlay row|Barbell|Back|wr
+Barbell shrug|Barbell|Back|wr
+Close-grip bench press|Barbell|Arms|wr
+Barbell curl|Barbell|Arms|wr
+Barbell floor press|Barbell|Chest|wr
+Push press|Barbell|Shoulders|wr
+Landmine press|Barbell|Shoulders|wr
+Hang power clean|Barbell|Full body|wr
+Suitcase deadlift|Dumbbell|Core|wr
+Dumbbell front squat|Dumbbell|Legs|wr
+Walking lunge|Dumbbell|Legs|wr
+Lateral lunge|Dumbbell|Legs|wr
+Dumbbell calf raise|Dumbbell|Legs|wr
+Chest-supported dumbbell row|Dumbbell|Back|wr
+Dumbbell pullover|Dumbbell|Back|wr
+Dumbbell shrug|Dumbbell|Back|wr
+Dumbbell fly|Dumbbell|Chest|wr
+Arnold press|Dumbbell|Shoulders|wr
+Dumbbell Z press|Dumbbell|Shoulders|wr
+Rear delt fly|Dumbbell|Shoulders|wr
+Overhead triceps extension|Dumbbell|Arms|wr
+Dumbbell skull crusher|Dumbbell|Arms|wr
+Dumbbell snatch|Dumbbell|Full body|wr
+Dumbbell clean and press|Dumbbell|Full body|wr
+Kettlebell single-arm swing|Kettlebell|Full body|wr
+Kettlebell clean|Kettlebell|Full body|wr
+Kettlebell snatch|Kettlebell|Full body|wr
+Kettlebell press|Kettlebell|Shoulders|wr
+Kettlebell halo|Kettlebell|Shoulders|wr
+Kettlebell front squat|Kettlebell|Legs|wr
+Kettlebell gorilla row|Kettlebell|Back|wr
+Kettlebell windmill|Kettlebell|Core|wr
+Burpee|Bodyweight|Full body|r
+Jump squat|Bodyweight|Legs|r
+Box jump|Bodyweight|Legs|r
+Single-leg glute bridge|Bodyweight|Legs|r
+Back extension|Bodyweight|Back|r
+Pike push-up|Bodyweight|Shoulders|r
+Diamond push-up|Bodyweight|Arms|r
+Hanging leg raise|Bodyweight|Core|r
+Ab wheel rollout|Bodyweight|Core|r
+Plank shoulder tap|Bodyweight|Core|r
+Hollow hold|Bodyweight|Core|t
+Copenhagen plank|Bodyweight|Core|t
+Wall sit|Bodyweight|Legs|t
+Bear crawl|Bodyweight|Full body|t
+Band pull-apart|Band|Shoulders|r
+Band external rotation|Band|Shoulders|r
+Banded lateral walk|Band|Legs|r
+Band Pallof press|Band|Core|r
+Stretcher lift (loaded)|Carry|Full body|wr
+Sandbag ground-to-shoulder|Carry|Full body|wr
+Kit bag carry|Carry|Full body|wd
+Stair chair carry|Carry|Full body|wd
+Patient drag|Carry|Full body|wd
+Overhead carry|Carry|Shoulders|wd
+Waiter carry|Carry|Shoulders|wd
+Kettlebell bottoms-up carry|Carry|Grip|wd
+CPR compressions (manikin)|Conditioning|Full body|t
+Jump rope|Conditioning|Full body|t
+Shuttle run|Conditioning|Legs|t
+Stair sprints|Conditioning|Legs|t
+Battle ropes|Conditioning|Full body|t
+Air bike|Conditioning|Full body|t
+Ski erg|Conditioning|Full body|t
+Hack squat|Machine|Legs|wr
+Seated calf raise|Machine|Legs|wr
+Cable fly|Cable|Chest|wr
+Straight-arm pulldown|Cable|Back|wr
+Cable lateral raise|Cable|Shoulders|wr
+Crunch|Bodyweight|Core|r
+Reverse crunch|Bodyweight|Core|r
+Bicycle crunch|Bodyweight|Core|r
+Sit-up|Bodyweight|Core|r
+Decline sit-up|Bodyweight|Core|r
+V-up|Bodyweight|Core|r
+Hollow rock|Bodyweight|Core|r
+Lying leg raise|Bodyweight|Core|r
+Toes-to-bar|Bodyweight|Core|r
+Windshield wipers|Bodyweight|Core|r
+Russian twist|Bodyweight|Core|r
+Mountain climber|Bodyweight|Core|r
+Plank up-down|Bodyweight|Core|r
+Side plank hip dip|Bodyweight|Core|r
+Bird dog row|Dumbbell|Core|wr
+Stability ball rollout|Bodyweight|Core|r
+Stability ball stir the pot|Bodyweight|Core|r
+Stability ball pike|Bodyweight|Core|r
+Flutter kicks|Bodyweight|Core|t
+L-sit|Bodyweight|Core|t
+Bear plank hold|Bodyweight|Core|t
+RKC plank|Bodyweight|Core|t
+Long-lever plank|Bodyweight|Core|t
+Superman hold|Bodyweight|Core|t
+Dead bug hold|Bodyweight|Core|t
+Dumbbell side bend|Dumbbell|Core|wr
+Dumbbell woodchop|Dumbbell|Core|wr
+Weighted dead bug|Dumbbell|Core|wr
+Half-kneeling dumbbell halo|Dumbbell|Core|wr
+Overhead march|Dumbbell|Core|wr
+Turkish sit-up|Kettlebell|Core|wr
+Kettlebell around the world|Kettlebell|Core|wr
+Landmine rotation|Barbell|Core|wr
+Barbell rollout|Barbell|Core|r
+Cable crunch|Cable|Core|wr
+Cable lift|Cable|Core|wr
+Band Pallof hold|Band|Core|t
+Band dead bug|Band|Core|r
+Medicine ball slam|Medicine ball|Core|wr
+Medicine ball rotational throw|Medicine ball|Core|wr
+Medicine ball sit-up throw|Medicine ball|Core|wr`;
 const BASE=EX_RAW.split('\n').map(l=>{const [name,cat,mus,m]=l.split('|');return{id:slug(name),name,cat,mus,m}});
-const CATS=['All','Barbell','Dumbbell','Kettlebell','Machine','Cable','Bodyweight','Carry','Conditioning','Custom'];
+const CATS=['All','For the job','Core','Barbell','Dumbbell','Kettlebell','Bodyweight','Band','Medicine ball','Carry','Conditioning','Machine','Cable','Custom'];
+const EQUIP=CATS.filter(c=>!['All','For the job','Core','Custom'].includes(c));
+const JOB=new Set(['Dumbbell deadlift','Trap-bar deadlift','Suitcase deadlift','Dumbbell kneel-to-stand','Zercher squat','Turkish get-up','Stretcher lift (loaded)','Sandbag ground-to-shoulder',"Farmer's carry",'Suitcase carry','Goblet carry','Sandbag bear-hug carry','Sandbag shoulder carry','Stretcher-style carry','Kit bag carry','Stair chair carry','Patient drag','Weighted stair climb','Sled drag','Push-up','CPR compressions (manikin)','Stair sprints'].map(n=>'x-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')));
 const MUS=['Legs','Chest','Back','Shoulders','Arms','Core','Grip','Full body'];
 const MNAME={wr:'Weight and reps',r:'Reps, optional added weight',wd:'Weight and distance',wt:'Weight and time',t:'Time only'};
 const TYPEN={n:'Normal',w:'Warm-up',d:'Drop set',f:'Failure'};
@@ -420,6 +553,38 @@ const seedRoutines=()=>[
  R('Shift-ready strength B',150,[['Trap-bar deadlift',3,5],['Overhead press',3,6],['Pull-up',3,6],['Suitcase carry',3,30],['Dead bug',3,10]]),
  R('Lift and carry day',120,[['Trap-bar deadlift',4,5],['Sandbag bear-hug carry',3,30],['Goblet squat',3,10],['Single-arm dumbbell row',3,10],['Stretcher-style carry',3,40],['Pallof press',3,10]]),
  R('20-minute post-shift',60,[['Goblet squat',3,10],['Push-up',3,10],['Single-arm dumbbell row',3,10],['Glute bridge',3,12],['Dead bug',2,10]])];
+const PROGRAMS=[
+ {id:'p-db3',name:'Dumbbell 3-day',meta:'3 days a week · a pair of dumbbells · about 45 min',
+  why:['Floor and kneeling lifts (dumbbell deadlifts, kneel-to-stands) for getting patients and kit off the ground.','Loaded carries, including stairs, for moving equipment and stretchers.','High-rep push-ups and 2-minute rounds on Day C for the stamina CPR takes.'],
+  prog:'Pick a weight you could lift 2–3 more times at the end of each set (RPE 7–8). When you reach the top reps on every set, move up to the next dumbbells.',
+  days:[['Day A: Lift from the floor',90,'',[['Dumbbell deadlift',4,6,120],['Goblet squat',3,10],['Single-arm dumbbell row',3,10],['Dumbbell floor press',3,10],["Farmer's carry",3,40],['Dead bug',3,10,60]]],
+   ['Day B: Kneel, lunge and press',90,'',[['Dumbbell kneel-to-stand',3,6],['Bulgarian split squat',3,8],['Half-kneeling dumbbell press',3,8],['Renegade row',3,8],['Suitcase carry',3,30],['Side plank',3,30,45]]],
+   ['Day C: Engine and carries',60,'Work in 2-minute rounds where you can, about the length of one compressor’s turn in CPR.',[['Dumbbell swing',5,15],['Dumbbell thruster',4,10],['Push-up',4,15],['Weighted stair climb',4,60],['Goblet carry',3,40]]]]},
+ {id:'p-bb3',name:'Barbell strength 3-day',meta:'3 days a week · barbell, rack and bench · about 60 min',
+  why:['Heavy squats and deadlifts build the base strength behind patient lifts and stretcher loading.','Rows, presses and pull-ups for moving patients and lifting kit into vehicles.','Carries on every day keep grip and trunk strength in the mix.'],
+  prog:'Start lighter than you think. Add 2.5 kg to the squat, bench, press and row each session, and 5 kg to the deadlift, while every rep stays clean. If you miss reps two sessions in a row, drop 10% and build back up.',
+  days:[['Day 1: Squat and bench',180,'',[['Back squat',5,5],['Bench press',5,5],['Barbell row',5,5],["Farmer's carry",3,40,90]]],
+   ['Day 2: Deadlift and press',180,'',[['Deadlift',3,5],['Overhead press',5,5],['Pull-up',3,6,120],['Suitcase carry',3,30,90]]],
+   ['Day 3: Front squat and volume',150,'',[['Front squat',3,6],['Romanian deadlift',3,8,120],['Incline bench press',3,8,120],['Barbell row',3,8,120],['Sandbag bear-hug carry',3,30,90]]]]},
+ {id:'p-ul4',name:'Dumbbell upper/lower 4-day',meta:'4 days a week · dumbbells and a bench · about 50 min',
+  why:['Lower days split between heavy hinges and single-leg, kneeling and stair work.','Upper days with push-up sets that build towards CPR endurance.','Carries on every lower day for kit bags and stretchers.'],
+  prog:'Pick a weight you could lift 2–3 more times at the end of each set (RPE 7–8). When you reach the top reps on every set, move up to the next dumbbells.',
+  days:[['Lower A: Hinge and squat',90,'',[['Dumbbell deadlift',4,8,120],['Goblet squat',4,10],['Single-leg Romanian deadlift',3,8],['Reverse lunge',3,10],["Farmer's carry",4,40],['Dead bug',3,10,60]]],
+   ['Upper A: Push and pull',90,'',[['Dumbbell bench press',4,8],['Single-arm dumbbell row',4,10],['Dumbbell shoulder press',3,10],['Push-up',3,15,60],['Hammer curl',3,12,60],['Plank',3,45,45]]],
+   ['Lower B: Kneel, step and carry',75,'',[['Dumbbell kneel-to-stand',3,8],['Bulgarian split squat',3,10],['Step-up',3,10],['Weighted stair climb',4,60],['Goblet carry',3,40],['Dumbbell swing',3,20,60]]],
+   ['Upper B: Press and endurance',75,'',[['Incline dumbbell press',4,10],['Renegade row',3,8],['Half-kneeling dumbbell press',3,10],['Push-up',4,20,60],['Lateral raise',3,15,60],['Side plank',3,30,45]]]]}];
+const progById=id=>PROGRAMS.find(p=>p.id===id);
+const progRoutines=p=>p.days.map(([name,rest,note,list])=>({id:uid(),name,prog:p.id,note,items:list.map(([n,s,r,rs])=>({exId:slug(n),rest:rs??rest,sets:Array.from({length:s},()=>({type:'n',w:null,r}))}))}));
+const progAdded=id=>S.routines.some(r=>r.prog===id);
+function progNext(id){const rs=S.routines.filter(r=>r.prog===id);if(!rs.length)return null;const ids=rs.map(r=>r.id);const last=[...S.workouts].reverse().find(w=>ids.includes(w.routineId));if(!last)return rs[0].id;return rs[(ids.indexOf(last.routineId)+1)%rs.length].id}
+const setsTxt=(n,r,m)=>`${n} × ${m==='t'||m==='wt'?r+' s':m==='wd'?r+' m':r}`;
+function progView(p){if(!p)return null;const added=progAdded(p.id),nx=added?progNext(p.id):null;
+ return `<header class="top">${backBtn}<h1>${esc(p.name)}</h1></header><p class="meta">${esc(p.meta)} · free weights only</p>
+ <section class="card stats"><h2>Built for the job</h2>${p.why.map(w=>`<p>${esc(w)}</p>`).join('')}<p class="mute" style="margin:0">Pair it with two or three runs a week on the Run tab for aerobic fitness.</p></section>
+ ${p.days.map(([name,rest,note,list],i)=>`<section class="ex" style="${rbc(i)}"><div class="exh"><b class="exname static">${esc(name)}</b>${added&&S.routines.find(r=>r.prog===p.id&&r.name===name&&r.id===nx)?'<span class="tagx up">Up next</span>':''}</div>
+ ${note?`<p class="fine" style="margin:0 0 8px">${esc(note)}</p>`:''}<table class="st pt"><tbody>${list.map(([n,sets,reps,rs])=>{const m=metric(slug(n));return `<tr><td><button class="link" data-act="exinfo" data-id="${slug(n)}">${esc(n)}</button></td><td>${setsTxt(sets,reps,m)}</td><td class="mute">${mmss(rs??rest)}</td></tr>`}).join('')}</tbody></table></section>`).join('')}
+ <section class="card"><h2>How to progress</h2><p>${esc(p.prog)}</p><p class="mute" style="margin:0">Numbers are reps, metres (carries) or seconds (stairs and side planks). The last column is rest. Edit any day once it’s in your routines.</p></section>
+ ${added?`<button class="btn red wide big" data-act="start-routine" data-id="${nx}">Start ${esc((S.routines.find(r=>r.id===nx)||{}).name||'next day')}</button><button class="btn ghost wide danger" data-act="prog-remove" data-id="${p.id}">Remove from my routines</button>`:`<button class="btn red wide big" data-act="prog-add" data-id="${p.id}">Add to my routines</button>`}`}
 const DEFSET={dist:'km',stepGoal:10000,cues:true,unit:'kg',rest:120,autoRest:true,sound:true,vibe:true,wake:true,rpeE1:true,embed:true};
 const fresh=()=>({v:1,settings:{...DEFSET,study:STUDY.map(x=>({...x}))},custom:[],routines:seedRoutines(),workouts:[],active:null,runs:[],steps:{},rec:null});
 function normalise(d){const f=fresh();d.settings={...f.settings,...(d.settings||{})};if(!Array.isArray(d.settings.study))d.settings.study=f.settings.study;d.custom=Array.isArray(d.custom)?d.custom:[];d.routines=Array.isArray(d.routines)?d.routines:f.routines;d.workouts=Array.isArray(d.workouts)?d.workouts.sort((a,b)=>a.start-b.start):[];d.active=d.active||null;d.runs=Array.isArray(d.runs)?d.runs.sort((a,b)=>a.start-b.start):[];d.steps=d.steps&&typeof d.steps==='object'?d.steps:{};d.rec=d.rec&&Array.isArray(d.rec.pts)?d.rec:null;return d}
@@ -476,7 +641,7 @@ const canEmbed=()=>{try{return S.settings.embed&&window.top===window.self}catch(
 
 function render(){
  chartData=null;if(detailMap){try{detailMap.remove()}catch(e){}detailMap=null}const t=cur();let h=null;
- if(t){h=t.t==='routine'?routineView(S.routines.find(r=>r.id===t.id)):t.t==='wv'?workoutView(S.workouts.find(w=>w.id===t.id)):t.t==='run'?runView(S.runs.find(r=>r.id===t.id)):exView(t.id);if(h==null){view.stack.pop();return render()}}
+ if(t){h=t.t==='routine'?routineView(S.routines.find(r=>r.id===t.id)):t.t==='wv'?workoutView(S.workouts.find(w=>w.id===t.id)):t.t==='run'?runView(S.runs.find(r=>r.id===t.id)):t.t==='prog'?progView(progById(t.id)):exView(t.id);if(h==null){view.stack.pop();return render()}}
  else h=({workout:tabWorkout,run:tabRun,steps:tabSteps,history:tabHistory,exercises:tabExercises,settings:tabSettings})[view.tab]();
  $('#app').innerHTML=`<div class="wrap">${h}</div>${tabbar()}`;
  renderRest();mountChart();tick();(S.active||S.rec||stepLive)?wake():unwake();
@@ -497,15 +662,19 @@ function tabWorkout(){
  <section class="card stats"><div class="statrow"><div><b>${wk[7].v}</b><span>workouts this week</span></div><div><b>${last?daysAgo(last.start):'—'}</b><span>last trained</span></div></div>
  ${S.workouts.length?barsHTML(wk,v=>v,'Workouts per week, last 8 weeks',3):'<p class="mute" style="margin:0 0 4px">Your weekly training shows here once you finish a workout.</p>'}</section>
  <div class="sec-h"><h2>Routines</h2><button class="btn line sm" data-act="new-routine">New routine</button></div>
- ${S.routines.length?S.routines.map((r,k)=>routineCard(r,k)).join(''):'<p class="empty">No routines yet. Make one, or save any finished workout as a routine.</p>'}
- <p class="fine">The starter routines are general strength and load-carrying sessions to build on. Edit them to suit your training.</p>`}
-function routineCard(r,k){const last=[...S.workouts].reverse().find(w=>w.routineId===r.id);
- return `<article class="card" style="${rbc(k)}"><div class="rc-t"><h3>${esc(r.name)}</h3><button class="btn ghost sm" data-act="edit-routine" data-id="${r.id}">Edit</button></div>
- <p class="rc-l">${r.items.map(it=>`${it.sets.length} × ${esc(exById(it.exId).name)}`).join('<br>')||'No exercises yet'}</p>
+ ${(()=>{const own=S.routines.filter(r=>!r.prog||!progById(r.prog));let h=own.length?own.map((r,k)=>routineCard(r,k)).join(''):(S.routines.length?'':'<p class="empty">No routines yet. Add a programme below, make one, or save any finished workout as a routine.</p>');
+  PROGRAMS.filter(p=>progAdded(p.id)).forEach(p=>{const nx=progNext(p.id);h+=`<div class="pg-h"><p class="month">${esc(p.name)}</p><button class="btn ghost sm" data-act="open-prog" data-id="${p.id}">View</button></div>`+S.routines.filter(r=>r.prog===p.id).map((r,k)=>routineCard(r,k,r.id===nx)).join('')});return h})()}
+ <div class="sec-h"><h2>Free-weight programmes</h2></div>
+ <p class="mute" style="margin:-4px 2px 10px">Built for the job: lifting patients from the floor, carrying kit and stretchers, and the stamina CPR takes.</p>
+ ${PROGRAMS.map((p,k)=>`<button class="card hc" style="${rbc(k+2)}" data-act="open-prog" data-id="${p.id}"><span class="hc-t"><h3>${esc(p.name)}</h3>${progAdded(p.id)?'<span class="tagx">In your routines</span>':''}</span><span class="mute">${esc(p.meta)}</span><span class="hc-l">${p.days.map(d=>esc(d[0])).join(' · ')}</span></button>`).join('')}
+ <p class="fine">The starter routines and programmes are general strength and load-carrying sessions to build on. Edit them to suit your training.</p>`}
+function routineCard(r,k,up){const last=[...S.workouts].reverse().find(w=>w.routineId===r.id);
+ return `<article class="card" style="${rbc(k)}"><div class="rc-t"><h3>${esc(r.name)}${up?' <span class="tagx up">Up next</span>':''}</h3><button class="btn ghost sm" data-act="edit-routine" data-id="${r.id}">Edit</button></div>
+ <p class="rc-l">${r.items.map(it=>`${it.sets.length} × ${esc(exById(it.exId).name)}`).join('<br>')||'No exercises yet'}</p>${r.note?`<p class="fine" style="margin:-4px 0 10px">${esc(r.note)}</p>`:''}
  <div class="rc-f"><span class="mute">${last?'Last done '+daysAgo(last.start).toLowerCase():'Not done yet'}</span><button class="btn ink sm" data-act="start-routine" data-id="${r.id}">Start</button></div></article>`}
 function liveView(){const a=S.active,{flags}=livePRs(a);const total=a.items.reduce((x,it)=>x+it.sets.length,0),done=a.items.reduce((x,it)=>x+it.sets.filter(s=>s.done).length,0);
  return `<header class="top live"><div class="grow"><input class="wname" data-w="name" value="${esc(a.name)}" aria-label="Workout name" maxlength="60"><div class="sub"><span id="elapsed">${clock(Date.now()-a.start)}</span> · ${done}/${total} sets · ${volTxt(a)}</div></div>
- <button class="btn ghost icon" data-act="wmenu" aria-label="Workout options">${I.more}</button><button class="btn red" data-act="finish">Finish</button></header>
+ <button class="btn ghost icon" data-act="wmenu" aria-label="Workout options">${I.more}</button><button class="btn red" data-act="finish">Finish</button></header>${a.note?`<p class="fine" style="margin:0 2px 10px">${esc(a.note)}</p>`:''}
  ${a.items.length?a.items.map((it,i)=>exCard(it,i,flags)).join(''):'<p class="empty">Add your first exercise to get going.</p>'}
  <button class="btn line wide" data-act="add-ex">Add exercise</button>
  <button class="btn ghost wide danger" data-act="cancel-workout">Cancel workout</button>`}
@@ -528,7 +697,7 @@ const newSet=(tw=null,tr=null,type='n')=>({type,w:null,r:null,tw,tr,rpe:null,don
 const newItem=id=>({exId:id,rest:S.settings.rest,sets:[newSet(),newSet(),newSet()]});
 function autoName(){const h=new Date().getHours();return h<5?'Night shift workout':h<12?'Morning workout':h<17?'Afternoon workout':'Evening workout'}
 function startWorkout(src){if(S.active){toast('Finish or cancel the workout in progress first');view={tab:'workout',stack:[]};render();return}
- S.active={id:uid(),name:src?src.name:autoName(),routineId:src&&S.routines.some(r=>r.id===src.id)?src.id:null,start:Date.now(),
+ S.active={id:uid(),name:src?(src.prog&&progById(src.prog)?progById(src.prog).name+' · ':'')+src.name:autoName(),note:src&&src.note||'',routineId:src&&S.routines.some(r=>r.id===src.id)?src.id:null,start:Date.now(),
   items:src?src.items.map(it=>({exId:it.exId,rest:it.rest??S.settings.rest,sets:it.sets.map(s=>newSet(s.w,s.r,s.type))})):[],rest:null};
  view={tab:'workout',stack:[]};save();render();window.scrollTo(0,0)}
 function nextLabel(from){const a=S.active,n=a.items.length;for(let k=0;k<n;k++){const i=(from+k)%n,it=a.items[i],j=it.sets.findIndex(s=>!s.done);if(j>-1){const s=it.sets[j],m=metric(it.exId),prev=prevSets(it.exId),p=prevFor(it,j,prev);const w=s.w??phW(s,p),r=s.r??phR(s,p);
@@ -626,7 +795,7 @@ function openPicker(target){ctx={target,cat:'All',q:''};
  <input id="pq" class="field" type="search" placeholder="Search exercises" autocomplete="off" enterkeyhint="search" style="margin-top:10px" aria-label="Search exercises">
  <div class="chips" id="pcats"></div><div id="plist" class="plist"></div><button class="btn line wide" data-act="new-ex">Create a new exercise</button>`);
  fillPicker();try{if(matchMedia('(pointer:fine)').matches)$('#pq').focus()}catch(e){}}
-const exFilter=(cat,q)=>{q=q.trim().toLowerCase();return exs().filter(e=>(cat==='All'||(cat==='Custom'?e.custom:e.cat===cat))&&(!q||(e.name+' '+e.mus+' '+e.cat).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name))};
+const exFilter=(cat,q)=>{q=q.trim().toLowerCase();return exs().filter(e=>(cat==='All'||(cat==='Custom'?e.custom:cat==='For the job'?JOB.has(e.id):cat==='Core'?e.mus==='Core':e.cat===cat))&&(!q||(e.name+' '+e.mus+' '+e.cat).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name))};
 function fillPicker(){$('#pcats').innerHTML=CATS.map(c=>`<button class="chip${ctx.cat===c?' on':''}" data-act="pcat" data-cat="${c}">${c}</button>`).join('');
  const list=exFilter(ctx.cat,ctx.q);$('#plist').innerHTML=list.length?list.map(e=>`<button class="pi" data-act="pick" data-id="${esc(e.id)}"><b>${esc(e.name)}</b><span>${esc(e.cat)} · ${esc(e.mus)}</span></button>`).join(''):'<p class="empty">No match. Create it as a new exercise.</p>'}
 function pick(id){const t=ctx.target;closeSheet();if(!t)return render();
@@ -635,7 +804,7 @@ function pick(id){const t=ctx.target;closeSheet();if(!t)return render();
  if(t.to==='routine'){const r=S.routines.find(x=>x.id===t.id);if(r)r.items.push({exId:id,rest:S.settings.rest,sets:[0,1,2].map(()=>({type:'n',w:null,r:null}))})}
  save();render()}
 function newExSheet(){openSheet(`<h2>New exercise</h2><label class="lab">Name<input id="nxName" class="field" maxlength="60" placeholder="e.g. Kit bag stair carry"></label>
- <label class="lab">Equipment<select id="nxCat" class="field">${CATS.slice(1,-1).map(c=>`<option>${c}</option>`).join('')}</select></label>
+ <label class="lab">Equipment<select id="nxCat" class="field">${EQUIP.map(c=>`<option>${c}</option>`).join('')}</select></label>
  <label class="lab">Body area<select id="nxMus" class="field">${MUS.map(c=>`<option>${c}</option>`).join('')}</select></label>
  <label class="lab">What you log<select id="nxM" class="field">${Object.entries(MNAME).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
  <div class="row2"><button class="btn line" data-act="sheet-close">Cancel</button><button class="btn ink" data-act="new-ex-save">Save exercise</button></div>`)}
@@ -982,6 +1151,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case'start-empty':startWorkout(null);break;
  case'start-routine':{const r=S.routines.find(x=>x.id===id);if(r)startWorkout(r);break}
  case'edit-routine':push({t:'routine',id});break;
+ case'open-prog':push({t:'prog',id});break;
+ case'prog-add':{const p=progById(id);if(p&&!progAdded(id)){S.routines.push(...progRoutines(p));save();render();toast(`Added ${p.days.length} routines from ${p.name}`)}break}
+ case'prog-remove':{const p=progById(id);if(p)confirmBox(`Remove the ${p.name} routines? Workouts you’ve done stay in your history.`,'Remove',()=>{S.routines=S.routines.filter(r=>r.prog!==id);save();render()});break}
  case'new-routine':{const r={id:uid(),name:'New routine',items:[]};S.routines.push(r);save();push({t:'routine',id:r.id});break}
  case'finish':finish();break;
  case'wmenu':openSheet(`<h2>Workout</h2><div class="menu"><button data-act="add-ex">Add exercise</button><button data-act="rest-start">Start a ${mmss(S.settings.rest)} rest timer now</button><button class="danger" data-act="cancel-workout">Cancel workout</button></div>`);break;
