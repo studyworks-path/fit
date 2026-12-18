@@ -584,7 +584,8 @@ const MNAME={wr:'Weight and reps',r:'Reps, optional added weight',wd:'Weight and
 const TYPEN={n:'Normal',w:'Warm-up',d:'Drop set',f:'Failure'};
 const RESTS=[0,30,45,60,90,120,150,180,240,300];
 const CARDS={name:'My cards',url:'https://studyworks-path.github.io/flashcards/?fit'};
-const STUDY=[CARDS,{name:'Pathology',url:'https://studyworks-path.github.io/spell/'},{name:'EMT drugs',url:'https://studyworks-path.github.io/drugbag/'},{name:'CAD',url:'https://studyworks-path.github.io/CAD/'},{name:'ECG',url:'https://studyworks-path.github.io/ecg-squiggles/'}];
+const PERIOP={name:'Periop drugs',url:'https://studyworks-path.github.io/periopbag/'};
+const STUDY=[CARDS,{name:'Pathology',url:'https://studyworks-path.github.io/spell/'},{name:'EMT drugs',url:'https://studyworks-path.github.io/drugbag/'},PERIOP,{name:'CAD',url:'https://studyworks-path.github.io/CAD/'},{name:'ECG',url:'https://studyworks-path.github.io/ecg-squiggles/'}];
 const I={
  lift:'<svg class="i" viewBox="0 0 24 24"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>',
  hist:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -655,10 +656,13 @@ const TEST_DEF=()=>[
  {id:'lift',name:'Floor lift',setup:'Heaviest trap-bar or dumbbell deadlift you can do for 3 clean reps.',unit:'kg',better:'high',target:null},
  {id:'run',name:'2.4 km run',setup:'Flat route or treadmill at 1% incline, as fast as you can.',unit:'time',better:'low',target:null}];
 const DEFSET={dist:'km',stepGoal:10000,cues:true,unit:'kg',rest:120,autoRest:true,sound:true,vibe:true,wake:true,rpeE1:true,embed:true};
-const fresh=()=>({v:1,settings:{...DEFSET,cardsAdded:true,study:STUDY.map(x=>({...x}))},custom:[],routines:seedRoutines(),workouts:[],active:null,runs:[],steps:{},rec:null,tests:{defs:TEST_DEF(),res:[]},studyLog:{},studyMins:{},body:[]});
-function normalise(d){const f=fresh(),had=!d.settings||d.settings.cardsAdded;d.settings={...f.settings,...(d.settings||{}),cardsAdded:true};if(!Array.isArray(d.settings.study))d.settings.study=f.settings.study;
+const fresh=()=>({v:1,settings:{...DEFSET,cardsAdded:true,periopAdded:true,study:STUDY.map(x=>({...x}))},custom:[],routines:seedRoutines(),workouts:[],active:null,runs:[],steps:{},rec:null,tests:{defs:TEST_DEF(),res:[]},studyLog:{},studyMins:{},body:[]});
+function normalise(d){const f=fresh(),had=!d.settings||d.settings.cardsAdded,hadP=!d.settings||d.settings.periopAdded;d.settings={...f.settings,...(d.settings||{}),cardsAdded:true,periopAdded:true};if(!Array.isArray(d.settings.study))d.settings.study=f.settings.study;
  // one-off: people who set up before My Flash Cards existed get it added to their study apps
- if(!had&&!d.settings.study.some(x=>/\/flashcards\b/i.test(x.url||'')))d.settings.study.unshift({...CARDS});d.custom=Array.isArray(d.custom)?d.custom:[];d.routines=Array.isArray(d.routines)?d.routines:f.routines;d.workouts=Array.isArray(d.workouts)?d.workouts.sort((a,b)=>a.start-b.start):[];d.active=d.active||null;d.runs=Array.isArray(d.runs)?d.runs.sort((a,b)=>a.start-b.start):[];d.steps=d.steps&&typeof d.steps==='object'?d.steps:{};d.rec=d.rec&&Array.isArray(d.rec.pts)?d.rec:null;d.tests=d.tests&&Array.isArray(d.tests.defs)?d.tests:{defs:TEST_DEF(),res:[]};if(!Array.isArray(d.tests.res))d.tests.res=[];d.studyLog=d.studyLog&&typeof d.studyLog==='object'?d.studyLog:{};d.studyMins=d.studyMins&&typeof d.studyMins==='object'?d.studyMins:{};d.body=Array.isArray(d.body)?d.body.sort((a,b)=>a.date-b.date):[];return d}
+ if(!had&&!d.settings.study.some(x=>/\/flashcards\b/i.test(x.url||'')))d.settings.study.unshift({...CARDS});
+ if(!hadP&&!d.settings.study.some(x=>x.url===PERIOP.url)){const at=d.settings.study.findIndex(x=>/\/drugbag\b/i.test(x.url||''));d.settings.study.splice(at<0?d.settings.study.length:at+1,0,{...PERIOP})}
+ // anything someone deleted before there were switches stays in the list, switched off, so they can bring it back
+ STUDY.forEach(b=>{if(!d.settings.study.some(x=>x.url===b.url))d.settings.study.push({...b,off:true})});d.custom=Array.isArray(d.custom)?d.custom:[];d.routines=Array.isArray(d.routines)?d.routines:f.routines;d.workouts=Array.isArray(d.workouts)?d.workouts.sort((a,b)=>a.start-b.start):[];d.active=d.active||null;d.runs=Array.isArray(d.runs)?d.runs.sort((a,b)=>a.start-b.start):[];d.steps=d.steps&&typeof d.steps==='object'?d.steps:{};d.rec=d.rec&&Array.isArray(d.rec.pts)?d.rec:null;d.tests=d.tests&&Array.isArray(d.tests.defs)?d.tests:{defs:TEST_DEF(),res:[]};if(!Array.isArray(d.tests.res))d.tests.res=[];d.studyLog=d.studyLog&&typeof d.studyLog==='object'?d.studyLog:{};d.studyMins=d.studyMins&&typeof d.studyMins==='object'?d.studyMins:{};d.body=Array.isArray(d.body)?d.body.sort((a,b)=>a.date-b.date):[];return d}
 let S=null;try{S=JSON.parse((LS&&LS.getItem(KEY))||'null')}catch(e){S=null}
 S=S&&typeof S==='object'?normalise(S):fresh();
 let PRC=null;
@@ -819,7 +823,7 @@ function beep(){if(!S.settings.sound||!AC)return;try{const t=AC.currentTime;[0,.
 function buzz(p){if(S.settings.vibe&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
 function renderRest(){const el=$('#rest'),r=S.active&&S.active.rest;
  if(!r){el.hidden=true;el.innerHTML='';document.body.classList.remove('resting');return}
- const L=S.settings.study;
+ const L=studyOn();
  el.innerHTML=`<div class="rest-in" id="restIn" role="timer" aria-live="off"><div class="rest-r"><div class="rest-t"><span id="restTime"></span><span id="restNext" class="rest-n"></span></div>
  <button class="rb" data-act="rest-sub" aria-label="15 seconds less">−15</button><button class="rb" data-act="rest-add" aria-label="15 seconds more">+15</button><button class="rb" data-act="rest-skip" id="restSkip">Skip</button></div>
  <svg class="ecg" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rbGrad" x1="0" x2="300" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff7a85"/><stop offset=".17" stop-color="#ff9d5c"/><stop offset=".33" stop-color="#f5c400"/><stop offset=".5" stop-color="#5fd29a"/><stop offset=".67" stop-color="#7ab4ff"/><stop offset=".83" stop-color="#b49cf0"/><stop offset="1" stop-color="#f58cc0"/></linearGradient></defs><path class="ecg-b" d="${ECG}"/><defs><clipPath id="restClip"><rect id="restFill" x="0" y="0" width="0" height="22"/></clipPath></defs><path class="ecg-f" clip-path="url(#restClip)" d="${ECG}"/></svg>
@@ -846,12 +850,14 @@ function updStudy(){if(!studyOpen)return;const r=S.active&&S.active.rest,h=$('#s
 /* My Flash Cards leaves a note of how many cards are due today (study days turn over at 4 am) */
 function cardsDue(x){if(!/\/flashcards\b/i.test(x.url||''))return 0;try{const s=JSON.parse(localStorage.getItem('flashcards.summary')||'null'),d=new Date(Date.now()-4*36e5);return s&&s.day===Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)?(s.due||0)+(s.fresh||0):0}catch(e){return 0}}
 const studyName=x=>{const n=cardsDue(x);return esc(x.name)+(n?` · ${n}`:'')};
-function studyChips(){const emb=canEmbed();return S.settings.study.map((x,k)=>emb?`<button class="chip" style="${rbc(k)}" data-act="study" data-k="${k}"><i class="d"></i>${studyName(x)}</button>`:`<a class="chip" style="${rbc(k)}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"><i class="d"></i>${studyName(x)}</a>`).join('')}
+const studyOn=()=>S.settings.study.filter(x=>!x.off);
+const builtIn=x=>STUDY.some(b=>b.url===x.url);
+function studyChips(){const emb=canEmbed();return S.settings.study.map((x,k)=>x.off?'':emb?`<button class="chip" style="${rbc(k)}" data-act="study" data-k="${k}"><i class="d"></i>${studyName(x)}</button>`:`<a class="chip" style="${rbc(k)}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"><i class="d"></i>${studyName(x)}</a>`).join('')}
 function openStudy(k){const L=S.settings.study[k];if(!L)return;const url=safeUrl(L.url);if(url==='#'){toast('That study link needs a web address starting with https://');return}
  if(!canEmbed()){window.open(url,'_blank','noopener');return}
  Object.values(frames).forEach(f=>f.hidden=true);
  let f=frames[url];if(!f){f=document.createElement('iframe');f.src=url;f.title=L.name;f.setAttribute('allow','autoplay; fullscreen; clipboard-write; microphone; web-share');frames[url]=f;$('#studyFrames').appendChild(f)}else try{if(new URL(url).origin===location.origin)f.contentWindow.postMessage('fit-open',location.origin)}catch(e){}f.hidden=false;
- $('#studyTabs').innerHTML=S.settings.study.map((x,n)=>`<button class="chip${n===k?' on':''}" style="${rbc(n)}" data-act="study" data-k="${n}"><i class="d"></i>${esc(x.name)}</button>`).join('');
+ $('#studyTabs').innerHTML=S.settings.study.map((x,n)=>x.off?'':`<button class="chip${n===k?' on':''}" style="${rbc(n)}" data-act="study" data-k="${n}"><i class="d"></i>${esc(x.name)}</button>`).join('');
  $('#study').hidden=false;if(!studyOpen)studyT0=Date.now();studyOpen=true;document.body.style.overflow='hidden';updStudy()}
 function closeStudy(){if(studyOpen)addStudyTime();$('#study').hidden=true;studyOpen=false;document.body.style.overflow=''}
 let WL=null;
@@ -1002,9 +1008,9 @@ function tabSettings(){const st=S.settings,emb=canEmbed(),hasSample=S.workouts.s
  ${tog('cues','Spoken updates every '+(st.dist==='mi'?'mile':'kilometre'))}
  <label class="srow"><span>Daily step goal</span><input class="mini" id="goalIn" inputmode="numeric" value="${st.stepGoal}" style="width:110px;text-align:right" aria-label="Daily step goal"></label>
  <p class="fine">Runs are recorded with your phone’s GPS while the app is open. Maps © OpenStreetMap contributors.</p></section>
- <section class="card"><h2>Study between sets</h2><p class="mute">These sit on the rest timer, so you can do a few flashcards while you recover. They’re on the first screen too, for days off.</p>
- ${st.study.map((x,k)=>`<div class="lk"><input class="field" data-sk="${k}" data-sf="name" value="${esc(x.name)}" aria-label="App name" maxlength="24"><input class="field" data-sk="${k}" data-sf="url" value="${esc(x.url)}" inputmode="url" autocomplete="off" aria-label="Web address"><button class="x" data-act="study-del" data-k="${k}" aria-label="Remove ${esc(x.name)}">${I.x}</button></div>`).join('')||'<p class="empty">No study links.</p>'}
- <div class="btns"><button class="btn line sm" data-act="study-add">Add a link</button><button class="btn ghost sm" data-act="study-reset">Restore the five study apps</button></div>
+ <section class="card"><h2>Study between sets</h2><p class="mute">These sit on the rest timer, so you can do a few flashcards while you recover. They’re on the first screen too, for days off. Switch off any you don’t want.</p>
+ ${st.study.map((x,k)=>builtIn(x)?studySw(x,k):`<div class="lk"><input class="field" data-sk="${k}" data-sf="name" value="${esc(x.name)}" aria-label="App name" maxlength="24"><input class="field" data-sk="${k}" data-sf="url" value="${esc(x.url)}" inputmode="url" autocomplete="off" aria-label="Web address"><button class="x" data-act="study-del" data-k="${k}" aria-label="Remove ${esc(x.name)}">${I.x}</button></div>`).join('')||'<p class="empty">No study links.</p>'}
+ <div class="btns"><button class="btn line sm" data-act="study-add">Add a link</button><button class="btn ghost sm" data-act="study-reset">Switch them all back on</button></div>
  ${tog('embed','Open study apps inside the workout screen')}<p class="fine">${emb?'Study apps open in a panel with the rest countdown pinned on top, and they stay where you left them between sets.':'In this preview they open in a new tab. Hosted on GitHub Pages or added to your home screen, they open inside the app with the countdown pinned on top.'}</p></section>
  <section class="card"><h2>Your data</h2><p class="mute">${LS?'Everything stays on this device. Export a backup now and then.':'Storage is blocked here, so nothing will be kept once you close the page.'}</p><p class="dstat"><span>Storage</span><b>${persisted?'Kept permanently':isStandalone()?'Installed app':'Browser may clear it — add to home screen'}</b></p><p class="dstat"><span>Last backup</span><b>${S.settings.lastBackup?day(S.settings.lastBackup)+' ('+daysAgo(S.settings.lastBackup).toLowerCase()+')':'Never'}</b></p>
  <div class="btns"><button class="btn line sm" data-act="export">Export</button><button class="btn line sm" data-act="import">Import backup</button>${hasSample?'<button class="btn line sm" data-act="sample-clear">Remove sample data</button>':'<button class="btn line sm" data-act="sample-load">Load sample data</button>'}<button class="btn line sm" data-act="onboard">Run set-up again</button><button class="btn ghost sm danger" data-act="reset-all">Erase everything</button></div></section>
@@ -1380,14 +1386,16 @@ const CUES={
 function howTo(ex){const c=CUES[ex.name],an=animFor(ex);if(!c&&!an)return '';return `<section class="card how" style="${rbc(3)}"><h2>How to do it</h2>${an?`<button class="anim-w" data-act="anim-toggle" aria-pressed="true" aria-label="Demo animation of the movement. Tap to pause or play."><span data-anim="${an}"></span></button>`:''}${c?`<ol>${c.slice(0,-1).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="watch"><b>Watch for:</b> ${esc(c[c.length-1])}</p>`:''}</section>`}
 
 /* ---------- study tie-in ---------- */
-const STATION_APPS=[['cards','My cards'],['pathology','Pathology'],['drugs','EMT drugs'],['cad','CAD'],['ecg','ECG']];
+const STATION_APPS=[['cards','My cards'],['pathology','Pathology'],['drugs','EMT drugs'],['periop','Periop drugs'],['cad','CAD'],['ecg','ECG']];
 let studyT0=0;
 function stationTotals(){const o={};for(const [id] of STATION_APPS){try{const w=JSON.parse(localStorage.getItem('station.'+id+'.v1')||'null');if(w&&typeof w.e==='number')o[id]=w.e}catch(e){}}return o}
 function studyNow(){const now=stationTotals(),today=dkey(Date.now()),log=S.studyLog;const prev=Object.keys(log).filter(d=>d<today).sort(),base=prev.length?log[prev[prev.length-1]]:null;
  if(Object.keys(now).length&&JSON.stringify(log[today])!==JSON.stringify(now)){log[today]=now;Object.keys(log).filter(d=>daysSince(new Date(d+'T12:00').getTime())>60).forEach(d=>delete log[d]);save()}
  return{rows:STATION_APPS.filter(([id])=>now[id]!=null).map(([id,nm])=>({nm,d:base&&base[id]!=null?now[id]-base[id]:null,total:now[id]})),since:prev.length?prev[prev.length-1]:null}}
 function addStudyTime(){if(!studyT0)return;const m=(Date.now()-studyT0)/60000;studyT0=0;if(m<.05)return;const k=dkey(Date.now());S.studyMins[k]=Math.round(((S.studyMins[k]||0)+m)*10)/10;save()}
-function studyCardHTML(){if(!S.settings.study.length)return'';return `<section class="card" style="${rbc(4)}"><h2>Study</h2><div class="chips study-chips" style="flex-wrap:wrap;padding:2px 0 0">${studyChips()}</div></section>`}
+const studySw=(x,k)=>`<label class="srow"><span>${esc(x.name)}</span><button class="sw" role="switch" aria-checked="${!x.off}" aria-label="Show ${esc(x.name)}" data-act="study-on" data-k="${k}"><i></i></button></label>`;
+function studyPick(){openSheet(`<h2>Your study apps</h2><p class="mute">Switch off the ones you don’t want. They’ll go from here and from the rest timer. Your progress in them is kept.</p>${S.settings.study.map(studySw).join('')}<p class="fine">If you switch them all off, Study disappears from this screen. You can bring them back in Settings.</p><button class="btn red wide" data-act="sheet-close">Done</button>`)}
+function studyCardHTML(){if(!studyOn().length)return'';return `<section class="card" style="${rbc(4)}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 4px"><h2 style="margin:0">Study</h2><button class="btn line sm" data-act="study-pick">Choose apps</button></div><div class="chips study-chips" style="flex-wrap:wrap;padding:2px 0 0">${studyChips()}</div></section>`}
 function todayHTML(){const k=dkey(Date.now()),t0=midnight(Date.now()).getTime();
  const tm=Math.round((S.workouts.filter(w=>w.start>=t0).reduce((a,w)=>a+(w.end-w.start),0)+S.runs.filter(r=>r.start>=t0).reduce((a,r)=>a+r.mov,0)+(S.active&&S.active.start>=t0?Date.now()-S.active.start:0))/60000);
  const st=S.steps[k]||0,sm=Math.round(S.studyMins[k]||0),sn=studyNow(),y=new Date(t0-864e5),since=sn.since?(sn.since===dkey(y)?'since yesterday':'since '+day(new Date(sn.since+'T12:00').getTime())):'so far';
@@ -1671,7 +1679,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case'toggle':S.settings[b.dataset.k]=!S.settings[b.dataset.k];save();render();break;
  case'study-add':S.settings.study.push({name:'New app',url:'https://'});save();render();break;
  case'study-del':S.settings.study.splice(+b.dataset.k,1);save();render();break;
- case'study-reset':S.settings.study=STUDY.map(x=>({...x}));save();render();toast('Study apps restored');break;
+ case'study-reset':S.settings.study=[...STUDY.map(x=>({...x})),...S.settings.study.filter(x=>!builtIn(x)).map(x=>({...x,off:false}))];save();render();toast('All study apps are on');break;
+ case'study-pick':studyPick();break;
+ case'study-on':{const x=S.settings.study[+b.dataset.k];if(!x)break;x.off=!x.off;save();const sh=!$('#sheet').hidden,y=scrollY;render();scrollTo(0,y);if(sh)studyPick();const n=$((sh?'#sheet ':'')+`[data-act=study-on][data-k="${b.dataset.k}"]`);if(n)n.focus({preventScroll:true});break}
  case'export':exportSheet();break;
  case'dl-json':backupJSON().then(t=>{download('first-responder-fit-backup.json',t,'application/json');S.settings.lastBackup=Date.now();save()});break;
  case'dl-runs':download('first-responder-fit-runs.csv',runsCSV(),'text/csv');break;
